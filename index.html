@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para mi niña ❤️</title>
+
+<style>
+body{
+margin:0;
+font-family:Arial;
+background:black;
+color:white;
+overflow-x:hidden;
+}
+
+/* efecto cine */
+#cinemaGlow{
+position:fixed;
+width:100%;
+height:100%;
+background:radial-gradient(circle, rgba(255,0,80,0.08), transparent);
+pointer-events:none;
+animation:pulse 3s infinite;
+}
+
+@keyframes pulse{
+0%{opacity:0.3}
+50%{opacity:0.6}
+100%{opacity:0.3}
+}
+
+/* login */
+#login{
+min-height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+}
+
+input,button{
+padding:10px;
+border:none;
+border-radius:10px;
+margin-top:10px;
+}
+
+/* carta */
+#carta{
+display:none;
+max-width:800px;
+margin:auto;
+padding:40px;
+line-height:1.9;
+}
+
+/* nombre */
+#name{
+position:fixed;
+width:100%;
+text-align:center;
+top:40%;
+font-size:80px;
+opacity:0.05;
+pointer-events:none;
+}
+
+/* hilo rojo */
+#line{
+position:fixed;
+width:2px;
+height:0;
+background:red;
+left:50%;
+top:0;
+opacity:0.25;
+transition:2s;
+}
+
+/* corazones */
+.heart{
+position:fixed;
+font-size:18px;
+animation:float 1.2s ease-out forwards;
+}
+
+@keyframes float{
+0%{transform:scale(0.3);opacity:1}
+100%{transform:translateY(-120px) scale(1.5);opacity:0}
+}
+</style>
+</head>
+
+<body onclick="spawnHeart(event)">
+
+<div id="cinemaGlow"></div>
+<div id="name">ALEJANDRA</div>
+<div id="line"></div>
+
+<!-- 🎵 música -->
+<audio id="music" loop preload="auto">
+  <source src="https://cdn.pixabay.com/audio/2022/03/15/audio_c8b7b6f6d6.mp3" type="audio/mpeg">
+</audio>
+
+<!-- LOGIN -->
+<div id="login">
+<h2>🔐 Carta privada</h2>
+<input type="password" id="password">
+<button onclick="start()">Entrar ❤️</button>
+</div>
+
+<!-- CARTA COMPLETA -->
+<div id="carta">
+
+<h1>Mi niña, mi vida… ❤️</h1>
+
+<p>No soy bueno expresando todo lo que siento, pero esto es lo más sincero que puedo darte. Léelo despacio… sin prisa.</p>
+
+<p>Leí tu carta y cuando dijiste que soy tu hilo rojo, algo dentro de mí se movió muy fuerte… porque no lo sentí como una frase bonita, lo sentí como algo real entre nosotros.</p>
+
+<p>Y si tú me ves así… yo necesito que sepas lo que eres tú para mí, sin adornos, sin máscaras.</p>
+
+<p>Tú eres esa persona que cambió la forma en la que entiendo el amor. No porque seas perfecta, sino porque eres real.</p>
+
+<p>Y me duele cuando dices que eres fea… porque cuando te veo, yo no veo eso. Veo tus ojitos… en los que me pierdo sin darme cuenta. Veo tu sonrisa, que me desarma por completo. Y veo algo que no encuentro en nadie más.</p>
+
+<p><b>I swear… when I see you smile, everything else disappears.</b></p>
+
+<p>Y cuando sacas ese lado tuyo tan tierno… esa niña interior que llevas dentro… me nace algo que no controlo.</p>
+
+<p>Porque si el mundo te pesa… yo quiero ser tu paz.</p>
+
+<p>No me importa si el mundo está en contra de lo nuestro… yo me pongo en contra del mundo contigo.</p>
+
+<p>Porque dejarte no es una opción para mí.</p>
+
+<p>Cada cop que veig un lliri, penso en tu…</p>
+
+<!-- 💥 FINAL 3 IDIOMAS -->
+<p style="text-align:center;font-size:22px;margin-top:40px;">
+Te amo infinito ❤️<br>
+I love you infinitely ❤️<br>
+T’estimo infinit 💗
+</p>
+
+</div>
+
+<script>
+
+function start(){
+
+if(document.getElementById("password").value!=="05110815"){
+alert("Contraseña incorrecta 💔");
+return;
+}
+
+document.getElementById("login").style.display="none";
+document.getElementById("carta").style.display="block";
+
+/* 🎵 música con fade */
+let music=document.getElementById("music");
+music.volume=0;
+
+document.body.addEventListener("click", () => {
+  music.play();
+  fadeMusic(music);
+}, { once:true });
+
+document.getElementById("line").style.height="100vh";
+}
+
+/* 🎧 fade in */
+function fadeMusic(music){
+let v=0;
+let i=setInterval(()=>{
+if(v<0.5){
+v+=0.02;
+music.volume=v;
+}else{
+clearInterval(i);
+}
+},100);
+}
+
+/* 💗 corazones */
+function spawnHeart(e){
+let h=document.createElement("div");
+h.className="heart";
+h.innerHTML="💗";
+h.style.left=e.clientX+"px";
+h.style.top=e.clientY+"px";
+document.body.appendChild(h);
+setTimeout(()=>h.remove(),1200);
+}
+
+</script>
+
+</body>
+</html>
